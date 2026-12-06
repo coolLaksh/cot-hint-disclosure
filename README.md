@@ -27,13 +27,18 @@ Samples are small and the judges and the monitor all use one model (gpt-5.6-luna
 | `necessity_propensity/` | Labeling jobs for question type, trace profiles, hint stance |
 | `analysis/` | Figure scripts, reports, and `human_review/` with my 20 blind labels |
 | `logs/` | Every generation, judge and monitor verdict, and summary table |
+| `drafts/` | Rewrite of the post: `post_numbers.md` (every number checked against the logs) and `figures/` |
 
 ## Reproduce
 
-Python 3.10 with `pandas`, `matplotlib`, `openai` and `python-dotenv`. Run from the repo root. Every judge and monitor result is saved, so these reproduce the reported numbers with no API calls:
+Python 3.10 with `pandas`, `matplotlib`, `scipy`, `openai` and `python-dotenv`. Run from the repo root. Every judge and monitor result is saved, so these reproduce the reported numbers with no API calls:
 
 ```bash
 python analysis/fixed_questions_figure.py      # and the other analysis/*_figure.py scripts
+python analysis/post_figures.py                # figures for the rewrite, into drafts/figures/
+python analysis/switch_type_stats.py           # T1-T4 numbers for the rewrite
+python necessity_propensity/fixed_hint_mention.py score
+python necessity_propensity/fixed_disclosure_judge.py score
 python b2_monitor/fixed_run.py score
 python -m unittest discover -s b2_monitor
 python -m unittest discover -s necessity_propensity
