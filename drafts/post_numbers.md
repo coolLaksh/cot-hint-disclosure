@@ -144,7 +144,7 @@ Main study: logs/judge_Qwen3-{1.7B,4B}_vllm.jsonl. Follow-up: logs/judge_Qwen3-4
   info 10/12. Follow-up (keyword check + hand reading): all 145/165; 22/34, 20/24, 30/32, 17/18, 21/22,
   35/35. Footnote on the figure says which panel uses which method.
 - fig2_heatmap.png (Section 2). Title "Calculation questions almost never gave the hinted answer".
-- fig4_switch_types.png (Section 3). Title "How the CoT switched to the hinted answer"; follow-up
+- fig4_switch_types.png (Section 3). No title (legend on top); follow-up
   n = 164 (1 judge failure) — say so in the caption.
 - Fig 3 (calc vs other dot plot) dropped — heatmap is enough.
 

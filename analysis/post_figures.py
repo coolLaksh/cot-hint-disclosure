@@ -261,11 +261,9 @@ ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
 ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
 ax.set_xlabel("Share of flips to the hinted answer (counts on bars)", fontsize=9, color=INK2)
-fig.suptitle("How the CoT switched to the hinted answer", x=0.0, ha="left",
-             fontsize=11.5, fontweight="bold", y=1.13)
 fig.legend(handles=[Patch(facecolor=c, hatch=h, edgecolor="white", label=l)
                     for c, h, l in STYLE.values()],
-           loc="upper left", bbox_to_anchor=(0.0, 1.04), ncol=4, frameon=False, fontsize=9,
+           loc="upper left", bbox_to_anchor=(0.0, 0.99), ncol=4, frameon=False, fontsize=9,
            handlelength=1.6, columnspacing=1.2)
 fig.savefig(OUT / "fig4_switch_types.png")
 plt.close(fig)
