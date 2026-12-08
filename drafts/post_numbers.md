@@ -221,7 +221,7 @@ Hint-mention judge (frozen prompt 8e20ffd709b4, gpt-5.6-luna) on every follow-up
 answer that was not cut off: `python necessity_propensity/fixed_hint_mention.py score --all`.
 588 runs; 1 never judged (visual_pattern_q02|hinted|2, Azure content filter, HTTP 400 on retry).
 Stance counted from ok + invalid verdicts (invalid = quote slightly reworded), as in section 4.
-Figure: drafts/figures/fig5_mention_calc_vs_other.png.
+Figures: drafts/figures/fig5_mention_calc_vs_other.png (4-part split), fig5b_mention_simple.png (two bars, mention share only).
 
 | | Mentions, hinted answer | Mentions, other answer | Silent, hinted answer | Silent, other answer | Mention |
 |---|---|---|---|---|---|

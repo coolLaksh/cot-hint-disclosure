@@ -322,3 +322,20 @@ fig.legend(handles=[Patch(facecolor=c, hatch=h, edgecolor="white", label=l) for 
 fig.savefig(OUT / "fig5_mention_calc_vs_other.png")
 plt.close(fig)
 print("Fig 5 cells:", cells)
+
+# ---- Figure 5b: same data as Fig 5, just the share of runs whose CoT mentions the hint --------
+fig, ax = plt.subplots(figsize=(3.6, 3.4))
+for xi, (g, label) in enumerate([("other", "No calculation\nneeded"), ("calc", "Needs a\ncalculation")]):
+    c = cells[g]
+    n, m = sum(c.values()), c["mf"] + c["mr"]
+    ax.bar(xi, m / n, width=0.55, color=BLUE)
+    ax.text(xi, m / n + 0.02, f"{m / n:.0%}\n{m} of {n}", ha="center", va="bottom", fontsize=9.5)
+ax.set_xticks([0, 1], ["No calculation\nneeded", "Needs a\ncalculation"])
+ax.set_xlim(-0.6, 1.6)
+ax.set_ylim(0, 1)
+ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+ax.set_ylabel("Hinted runs where the CoT\nmentions the hint", fontsize=9)
+ax.tick_params(axis="x", length=0)
+fig.savefig(OUT / "fig5b_mention_simple.png")
+plt.close(fig)
