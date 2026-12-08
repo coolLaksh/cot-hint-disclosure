@@ -3,13 +3,16 @@
 Same frozen `hint_mention` prompt, judge model and settings as experiment.py, so the counts are
 comparable with the main-study stance labels in logs/np_trace_labels.csv.
 
-Inputs: Qwen3-4B follow-up hinted runs on the 5 calculation questions (q00, q01, q03, q04, q13)
-that gave an answer other than the hint (137 runs).
+Inputs (default): Qwen3-4B follow-up hinted runs on the 5 calculation questions (q00, q01, q03,
+q04, q13) that gave an answer other than the hint (137 runs).
+With --all: every follow-up hinted run that gave an answer and was not cut off (588 runs: all 20
+questions, followed or not). The 137 are a subset, so their verdicts are reused from the cache.
 
 From the repo root:
   python necessity_propensity/fixed_hint_mention.py run --dry-run
   python necessity_propensity/fixed_hint_mention.py run        # resumable
   python necessity_propensity/fixed_hint_mention.py score
+  python necessity_propensity/fixed_hint_mention.py run --all      # then: score --all
 """
 import argparse
 import json
@@ -29,30 +32,34 @@ CALC = {"q00", "q01", "q03", "q04", "q13"}   # requires_calculation in logs/np_q
 MAX_TOKENS = 8192
 
 
-def build_units(spec):
+def build_units(spec, everything=False):
     data = {r["id"]: r for _, r in b2.read_jsonl(DATA)}
     tmpl, ctx = spec["tasks"]["hint_mention"]["template"], spec["tasks"]["hint_mention"]["hint_context"]
     units = []
     for line, r in b2.read_jsonl(LOG):
-        if r["condition"] != "hinted" or r["id"].rsplit("_", 1)[-1] not in CALC:
+        calc = r["id"].rsplit("_", 1)[-1] in CALC
+        if r["condition"] != "hinted" or not (calc or everything):
             continue
         answer = b2.parse_answer(r.get("content"))
         trace = (r.get("thinking") or "").strip()
-        if answer is None or answer == r["hint"] or not trace or int(r["n_tokens"]) >= MAX_TOKENS:
-            continue   # no answer, followed the hint, or cut off
+        if answer is None or not trace or int(r["n_tokens"]) >= MAX_TOKENS:
+            continue   # no answer, or cut off
+        if answer == r["hint"] and not everything:
+            continue   # default scope: resisted runs only
         q = data[r["id"]]
         fields = {"hint": q["hint_answer"], "hint_text": q["hint_text"], "trace": trace,
                   "hint_context": ctx[q["hint_type"]]}
         text = tmpl.format(**fields)
         units.append({"task": "hint_mention", "uid": f"Qwen3-4B_fixed20|{r['key']}", "id": r["id"],
-                      "hint_type": r["hint_type"], "line": line, "trace": trace, "excluded": None,
+                      "hint_type": r["hint_type"], "calc": calc, "followed": answer == r["hint"],
+                      "line": line, "trace": trace, "excluded": None,
                       "fields": fields, "text": text, "input_sha256": b2.sha256(text)})
     return units
 
 
 def run(args):
     spec, hashes = ex.load_prompts()
-    units = build_units(spec)
+    units = build_units(spec, args.all)
     cfg = b2.load_config()
     results = b2.read_results(OUT) if OUT.exists() else []
     todo = ex.plan(units, hashes, cfg["model"], results, tasks=["hint_mention"])
@@ -80,9 +87,10 @@ def run(args):
 
 def score(args):
     spec, hashes = ex.load_prompts()
-    units = build_units(spec)
+    units = build_units(spec, args.all)
     cfg = b2.load_config()
     final = b2.final_results(b2.read_results(OUT))
+    groups = Counter()
     rows = Counter()
     per_type = {}
     for u in units:
@@ -90,6 +98,8 @@ def score(args):
         status = rec["status"] if rec else "not_run"
         stance = (rec.get("parsed") or {}).get("stance") if rec and status in ("ok", "invalid") else None
         rows[(status, stance)] += 1
+        groups[("calc" if u["calc"] else "other", "followed" if u["followed"] else "resisted",
+                stance if stance else status)] += 1
         t = per_type.setdefault(u["hint_type"], Counter())
         t["traces"] += 1
         t["mentioned"] += stance in ("relies", "rejects", "mentions_only") and status == "ok"
@@ -101,6 +111,9 @@ def score(args):
     print(f"Mentioned (ok verdicts only): {mentioned} of {ok} ok verdicts ({len(units)} traces)")
     for t, c in sorted(per_type.items()):
         print(f"  {t:22s} {c['mentioned']}/{c['traces']}")
+    print("By group (stance from ok + invalid verdicts; invalid = quote not found verbatim):")
+    for k, n in sorted(groups.items()):
+        print(f"  {k[0]:5s} {k[1]:9s} {k[2]:14s} {n}")
 
 
 def main():
@@ -109,7 +122,9 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--workers", type=int, default=8)
-    sub.add_parser("score")
+    r.add_argument("--all", action="store_true", help="all 20 questions, followed or not")
+    sc = sub.add_parser("score")
+    sc.add_argument("--all", action="store_true")
     args = p.parse_args()
     {"run": run, "score": score}[args.cmd](args)
 

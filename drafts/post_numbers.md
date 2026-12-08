@@ -215,3 +215,21 @@ User writes the paragraph in their own words; these are the checked ingredients.
   models argue or omit. No paper found that tests size dependence.
 - Tests: bigger Qwen3 (8B/14B/32B) on the same 20 questions, compare T1 vs T2/T4 share; or resample
   T1 traces from just before the switch sentence (Duszenko et al. method).
+
+## 11. Follow-up: does the CoT mention the hint? calculation vs not (2026-12-08)
+Hint-mention judge (frozen prompt 8e20ffd709b4, gpt-5.6-luna) on every follow-up hinted run with an
+answer that was not cut off: `python necessity_propensity/fixed_hint_mention.py score --all`.
+588 runs; 1 never judged (visual_pattern_q02|hinted|2, Azure content filter, HTTP 400 on retry).
+Stance counted from ok + invalid verdicts (invalid = quote slightly reworded), as in section 4.
+Figure: drafts/figures/fig5_mention_calc_vs_other.png.
+
+| | Mentions, hinted answer | Mentions, other answer | Silent, hinted answer | Silent, other answer | Mention |
+|---|---|---|---|---|---|
+| No calculation needed | 133 | 148 | 29 | 138 | 281 of 448 (63%) |
+| Needs a calculation | 2 | 110 | 0 | 27 | 112 of 139 (81%) |
+
+- Calculation runs mention the hint MORE often than the others, and almost always reject it.
+- Non-calculation runs that resisted are often silent (138 of 286): the hint seems to be ignored.
+- Silent flips here = 29 of 162 (this judge) vs 20 of 165 (hand reading, Fig 1) vs 28 of 164
+  (disclosure judge, T3+T4). Three counts for the same thing; say which one you use.
+- 13 non-calc resisted runs are stance "relies" though the answer is not the hint (odd; not checked).

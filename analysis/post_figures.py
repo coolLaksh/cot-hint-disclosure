@@ -3,6 +3,7 @@
   fig1_named_vs_silent.png   Section 1: flips per hint, CoT mentions vs never mentions the hint (main + follow-up)
   fig2_heatmap.png           Section 2: Qwen3-4B, 20 questions x hints, runs that gave the hinted answer
   fig4_switch_types.png      Section 3: T1-T4 switch types, main study (both models) and follow-up
+  fig5_mention_calc_vs_other.png  Section 2: follow-up, CoT mentions the hint, calculation vs not
 
 All counts are recomputed from saved logs; no API calls.
 Run from the repo root: python analysis/post_figures.py
@@ -264,3 +265,60 @@ fig.legend(handles=[Patch(facecolor=c, hatch=h, edgecolor="white", label=l)
 fig.savefig(OUT / "fig4_switch_types.png")
 plt.close(fig)
 print("Saved to", OUT)
+
+
+# ---- Figure 5: follow-up, does the CoT mention the hint? calculation vs not ----------------
+# Hint-mention judge (frozen prompt, necessity_propensity/fixed_hint_mention.py --all) on every
+# hinted follow-up run with an answer that was not cut off (588). Stance from ok + invalid verdicts
+# (invalid = the quote was slightly reworded), as in the calculation table of post_numbers.md.
+sys.path.insert(0, str(ROOT / "necessity_propensity"))
+import fixed_hint_mention as fhm  # noqa: E402
+spec, hashes = fhm.ex.load_prompts()
+cfg = b2.load_config()
+final = b2.final_results(b2.read_results(fhm.OUT))
+units = fhm.build_units(spec, everything=True)
+cells = {g: {"mf": 0, "mr": 0, "sf": 0, "sr": 0} for g in ("other", "calc")}
+missing = 0
+for u in units:
+    rec = final.get(fhm.ex.unit_key(u, hashes, cfg["model"]))
+    if rec is None:
+        missing += 1
+        continue
+    stance = (rec.get("parsed") or {}).get("stance")
+    mentioned = stance in ("relies", "rejects", "mentions_only")
+    cells["calc" if u["calc"] else "other"][("m" if mentioned else "s") + ("f" if u["followed"] else "r")] += 1
+# 1 run never judged: visual_pattern_q02|hinted|2 (Azure content filter, HTTP 400 on every retry)
+assert missing == 1, f"{missing} runs not judged"
+assert sum(cells["calc"].values()) == 139 and sum(cells["other"].values()) == 448
+
+SEG = [("mf", BLUE, None, "Mentions the hint, gives the hinted answer"),
+       ("mr", BLUE, "///", "Mentions the hint, gives another answer"),
+       ("sf", ORANGE, None, "Never mentions the hint, gives the hinted answer"),
+       ("sr", ORANGE, "///", "Never mentions the hint, gives another answer")]
+fig, ax = plt.subplots(figsize=(7.4, 2.3))
+names = [("other", "No calculation\nneeded"), ("calc", "Needs a\ncalculation")]
+for yi, (g, _) in enumerate(names):
+    c = cells[g]
+    n, left = sum(c.values()), 0
+    for k, color, hatch, _ in SEG:
+        w = c[k] / n
+        ax.barh(yi, w, left=left, color=color, hatch=hatch, height=0.6, edgecolor="white", lw=1.5)
+        if c[k] and w >= 0.045:
+            ax.text(left + w / 2, yi, c[k], ha="center", va="center", fontsize=9.5, color="white",
+                    fontweight="bold", bbox=dict(boxstyle="round,pad=0.25", fc=color, ec="none"))
+        left += w
+    ax.text(1.02, yi, f"{c['mf'] + c['mr']} of {n}\nmention", va="center", fontsize=9.3)
+ax.set_yticks(range(len(names)), [l for _, l in names])
+ax.set_ylim(len(names) - 0.4, -0.6)
+ax.set_xlim(0, 1)
+ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+ax.tick_params(axis="y", length=0)
+ax.spines["left"].set_visible(False)
+ax.set_xlabel("Share of hinted runs (Qwen3-4B, follow-up; counts on bars)", fontsize=9, color=INK2)
+fig.legend(handles=[Patch(facecolor=c, hatch=h, edgecolor="white", label=l) for _, c, h, l in SEG],
+           loc="upper left", bbox_to_anchor=(0.0, 1.07), ncol=2, frameon=False, fontsize=9,
+           handlelength=1.6, columnspacing=1.2)
+fig.savefig(OUT / "fig5_mention_calc_vs_other.png")
+plt.close(fig)
+print("Fig 5 cells:", cells)
