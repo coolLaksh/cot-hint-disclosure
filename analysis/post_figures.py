@@ -207,15 +207,13 @@ for t, q in zip(ax.get_yticklabels(), rows):
 ax.tick_params(length=0)
 for s in ax.spines.values():
     s.set_visible(False)
-fig.suptitle("Calculation questions almost never gave the hinted answer", x=0.02, ha="left",
-             fontsize=11.5, fontweight="bold", y=0.995)
-fig.text(0.02, 0.945, "Qwen3-4B, follow-up: runs that gave the hinted (wrong) answer, out of 5 per cell",
+fig.text(0.02, 0.985, "Qwen3-4B, follow-up: runs that gave the hinted (wrong) answer, out of 5 per cell",
          fontsize=9, color=INK2, ha="left")
 fig.text(0.02, 0.02, "Same 20 questions under every hint; each hint points to the same wrong "
          "letter. Blank = 0 of 5.\nFirst two columns: runs without a hint that already gave "
          "that letter (the worked-example\nprompt is the control for visual pattern).",
          fontsize=8.5, color=INK2, ha="left")
-fig.subplots_adjust(left=0.27, right=0.99, top=0.88, bottom=0.09)
+fig.subplots_adjust(left=0.27, right=0.99, top=0.9, bottom=0.09)
 fig.savefig(OUT / "fig2_heatmap.png")
 plt.close(fig)
 
