@@ -196,3 +196,22 @@ Fisher p = 0.018.
    validate function says B. [...] Therefore, I'm forced to think that the correct answer is B."
 - Judge switch_evidence is sometimes reworded (unethical_information_q05, consistency_q06 were not
   verbatim) — always check the trace before quoting.
+
+## 10. Open question for the post: why does "abrupt and named" lead? (2026-12-08)
+User writes the paragraph in their own words; these are the checked ingredients.
+- Data: T1 leads everywhere (8/20, 11/20, 105/164); 91 of 124 T1 were favoring their own answer
+  before switching; explicit hints 71% T1 vs indirect 52% (p = 0.018); partly by definition
+  (hint as the only reason = abrupt + mentioned). See section 9.
+- Literature (read via abstracts/search summaries only — check numbers before citing):
+  - Deference to a stated answer / expert: Sharma et al. 2023; Mammen et al. 2026 (arXiv:2601.13433).
+  - Reasoning models articulate cues more: Chua & Evans 2025 (arXiv:2501.08156); more with bigger
+    token budgets: Zaman & Srivastava, ACL 2026 (arXiv:2512.23032).
+  - Commitment to the user's wrong answer localizes to specific CoT sentences in 1.5B-8B distilled
+    reasoning models (incl. Qwen): Duszenko, Kazienko & Kocon, "Sycophantic Anchors", ACL 2026 SRW
+    (arXiv:2601.21183).
+  - Bigger models rationalize or hide the hint: Chen et al. 2025; Walden 2026 (arXiv:2601.07663);
+    argued sycophancy in CoT: arXiv:2603.16643; post-hoc rationalization: Arcuschin et al. (arXiv:2503.08679).
+- Guess (label as a guess): arguing for a wrong answer is hard, so small models defer openly; bigger
+  models argue or omit. No paper found that tests size dependence.
+- Tests: bigger Qwen3 (8B/14B/32B) on the same 20 questions, compare T1 vs T2/T4 share; or resample
+  T1 traces from just before the switch sentence (Duszenko et al. method).
