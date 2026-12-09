@@ -20,7 +20,7 @@ old = (ROOT / "short_research_report.html").read_text(encoding="utf-8")
 css = old[old.index("<style>"):old.index("</style>") + len("</style>")]
 if "figure.narrow" not in css:
     css = css.replace("</style>", "figure.narrow img { max-width: 440px; margin: 0 auto; }\n</style>")
-TITLE = "Small reasoning models hide hint-following more when the hint is their own past answer"
+TITLE = '“I have to go with that”: small models defer to hints openly'
 
 assets = ROOT / "short_research_report.assets"
 by_md5 = {hashlib.md5(p.read_bytes()).hexdigest(): p for p in assets.glob("*.png")}
