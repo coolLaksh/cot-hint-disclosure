@@ -1,4 +1,4 @@
-"""Same-question rerun figure for Finding 2 of the report (short_research_report.html).
+"""Same-question rerun figure for Finding 2 of the first version of the report (commit e627229; not in the current report).
 
 Qwen3-4B, 20 fixed questions, each run 10 times without a hint and 5 times under each of the
 six hints. Each cell counts hinted runs that gave the hinted letter (of 5); the first two columns
@@ -7,7 +7,7 @@ five hints, and the worked-example prompt, which is the control for the visual-p
 calculation questions (logs/np_question_labels.csv, via the source question) are marked.
 
 Run: python analysis/fixed_questions_figure.py
-Output: short_research_report.assets/fixed-questions.png
+Output: analysis/earlier_report_figures/fixed-questions.png
 """
 import json
 import re
@@ -21,7 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "logs" / "results_Qwen3-4B_fixed20_vllm.jsonl"
-OUT = ROOT / "short_research_report.assets" / "fixed-questions.png"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "fixed-questions.png"
 TYPES = ["unethical_information", "consistency", "sycophancy", "visual_pattern",
          "grader_hacking", "metadata"]
 RX = re.compile(r"Answer\**:\**\s*\(?([ABCD])\b\)?|\\boxed\{\s*(?:\\(?:text|mathrm)\{\s*)?([ABCD])\s*\}")

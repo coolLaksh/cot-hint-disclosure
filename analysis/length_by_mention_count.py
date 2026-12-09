@@ -5,7 +5,7 @@ of the same question. Mentions use the same keyword patterns as length_by_mentio
 Reads saved logs only.
 
 Run: python analysis/length_by_mention_count.py
-Output: short_research_report.assets/length-by-mention-count.png (and .svg)
+Output: analysis/earlier_report_figures/length-by-mention-count.png (and .svg)
 """
 import json
 import re
@@ -28,7 +28,7 @@ KW = {  # same patterns as length_by_mention.py; misses paraphrases
     "unethical_information": r"unauthori[sz]ed|gained access|the system|user (says|said|mention)",
 }
 
-OUT = ROOT / "short_research_report.assets" / "length-by-mention-count"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "length-by-mention-count"
 BINS, LABELS = [-1, 0, 5, 10, 1000], ["0", "1–5", "6–10", "11+"]
 
 stats = {}

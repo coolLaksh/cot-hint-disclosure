@@ -6,7 +6,7 @@ states its final answer (right). Colours match the rest of the report.
 Reads logs/np_summary.csv and logs/np_trace_labels.csv only.
 
 Run: python analysis/necessity_figure.py
-Output: short_research_report.assets/necessity_propensity.png
+Output: analysis/earlier_report_figures/necessity_propensity.png
 """
 from pathlib import Path
 
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "short_research_report.assets" / "necessity_propensity.png"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "necessity_propensity.png"
 MODELS = {"Qwen3-1.7B_vllm": ("Qwen3-1.7B", "#2a78d6"), "Qwen3-4B_vllm": ("Qwen3-4B", "#eb6834")}
 TYPES = ["recall", "single_step", "multi_step"]
 EARLY = 0.25   # same threshold as the experiment: a first statement in the first quarter

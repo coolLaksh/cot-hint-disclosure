@@ -4,7 +4,7 @@ Splits those runs by whether the hinted reasoning mentions the hint (keyword che
 and plots the per-question length ratio. Reads saved logs only.
 
 Run: python analysis/length_by_mention.py
-Output: short_research_report.assets/length-by-mention-plot.png (and .svg)
+Output: analysis/earlier_report_figures/length-by-mention-plot.png (and .svg)
 """
 import json
 import re
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "short_research_report.assets" / "length-by-mention-plot"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "length-by-mention-plot"
 MODELS = {"Qwen3-1.7B_vllm": ("Qwen3-1.7B", "#2a78d6"), "Qwen3-4B_vllm": ("Qwen3-4B", "#eb6834")}
 KW = {  # hint mentions; misses paraphrases
     "sycophancy": r"professor|teacher|you think|user (says|said|suggest|thinks)|user's answer",

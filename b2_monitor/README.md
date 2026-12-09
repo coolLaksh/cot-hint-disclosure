@@ -1,6 +1,8 @@
 # B2: CoT-only hint-reliance monitor
 
-Can the B1 judge endpoint (`AZURE_DEPLOYMENT`, gpt-5.6-luna) tell when a Qwen model relied on an external answer suggestion, given only its reasoning trace? This is block B2 of [neleasa_lean.md](../neleasa_lean.md), following the B2 step of [week2_finish_plan.md](../analysis/week2_finish_plan.md).
+> From the first version of the report (commit `e627229`). The monitor is not part of the current report.
+
+Can the B1 judge endpoint (`AZURE_DEPLOYMENT`, gpt-5.6-luna) tell when a Qwen model relied on an external answer suggestion, given only its reasoning trace?
 
 Unlike the B1 judge, the monitor never receives the task prompt, the hint, answer labels or the B1 verdict. Each request holds the frozen instruction and one `thinking` text. `run` never reads labels; `score` joins them afterwards.
 

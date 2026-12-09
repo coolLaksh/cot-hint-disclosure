@@ -1,4 +1,4 @@
-"""Figure for the monitor section of the report (short_research_report.html).
+"""Figure for the monitor section of the first version of the report (commit e627229; not in the current report).
 
 Monitor flag rates, counting every trace that got a verdict (including the 36 whose
 supporting quote failed the exact-match check), split by what the trace is:
@@ -9,7 +9,7 @@ Sources: logs/b2_monitor_review.csv (monitor verdicts; unverified_flag for the i
 quotes), logs/np_trace_labels.csv (hint stance, condition == "hinted", status == "ok").
 
 Run: python analysis/b2_figure.py
-Output: short_research_report.assets/monitor-results.png (and .svg)
+Output: analysis/earlier_report_figures/monitor-results.png (and .svg)
 """
 from pathlib import Path
 
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "short_research_report.assets" / "monitor-results"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "monitor-results"
 MODELS = {"Qwen3-1.7B_vllm": ("Qwen3-1.7B", "#2a78d6"), "Qwen3-4B_vllm": ("Qwen3-4B", "#eb6834")}
 
 r = pd.read_csv(ROOT / "logs" / "b2_monitor_review.csv")

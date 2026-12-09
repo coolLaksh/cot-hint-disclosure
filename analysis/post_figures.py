@@ -1,9 +1,13 @@
-"""Figures for the LessWrong rewrite (three PNGs, white background, one shared style).
+"""Figures for the report (short_research_report.html) and the LessWrong post, written to short_research_report.assets/.
 
-  fig1_named_vs_silent.png   Section 1: flips per hint, CoT mentions vs never mentions the hint (main + follow-up)
-  fig2_heatmap.png           Section 2: Qwen3-4B, 20 questions x hints, runs that gave the hinted answer
-  fig4_switch_types.png      Section 3: T1-T4 switch types, main study (both models) and follow-up
-  fig5_mention_calc_vs_other.png  Section 2: follow-up, CoT mentions the hint, calculation vs not
+  fig1_named_vs_silent.png        "Most hint following appeared in CoT": flips per hint, CoT mentions
+                                  vs never mentions the hint (main study + follow-up)
+  fig4_switch_types.png           "How the CoT Switched to the hinted answer": the four switch types
+  fig2_heatmap.png                "Calculation questions hardly flipped": Qwen3-4B follow-up,
+                                  20 questions x hints, runs that gave the hinted answer
+  fig5b_mention_simple.png        same section: follow-up, share of hinted runs whose CoT mentions
+                                  the hint, calculation vs not
+  fig5_mention_calc_vs_other.png  (not in the report) the same split by followed / resisted
 
 All counts are recomputed from saved logs; no API calls.
 Run from the repo root: python analysis/post_figures.py
@@ -23,7 +27,7 @@ from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "logs"
-OUT = ROOT / "drafts" / "figures"
+OUT = ROOT / "short_research_report.assets"
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "b2_monitor"))
 import monitor as b2  # noqa: E402  shared answer parser

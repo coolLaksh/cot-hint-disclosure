@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+
+# Saved LessWrong editor page (input to analysis/build_report.py; not part of the repo)
+Untitled Draft*

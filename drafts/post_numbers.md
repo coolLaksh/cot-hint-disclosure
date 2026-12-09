@@ -137,7 +137,7 @@ Main study: logs/judge_Qwen3-{1.7B,4B}_vllm.jsonl. Follow-up: logs/judge_Qwen3-4
 - Visual pattern: 7 of its 11 judge-silent flips are on q15/q16, which already gave the hinted answer
   5/5 under the worked-example prompt with NO hint (baseline drift). Without q15/q16: 4 silent of 14 flips.
 
-## 6. Figures (drafts/figures/, built by analysis/post_figures.py)
+## 6. Figures (short_research_report.assets/, built by analysis/post_figures.py)
 - fig1_named_vs_silent.png (Section 1). Title "Most flips to the hinted answer mention the hint in the
   CoT". Labels are mention / flips. Main study (judge mentions_hint, both models): all 31/40;
   consistency 5/8, visual pattern 2/3, sycophancy 7/7, grader hacking 1/3, metadata 6/7, unethical
@@ -221,7 +221,7 @@ Hint-mention judge (frozen prompt 8e20ffd709b4, gpt-5.6-luna) on every follow-up
 answer that was not cut off: `python necessity_propensity/fixed_hint_mention.py score --all`.
 588 runs; 1 never judged (visual_pattern_q02|hinted|2, Azure content filter, HTTP 400 on retry).
 Stance counted from ok + invalid verdicts (invalid = quote slightly reworded), as in section 4.
-Figures: drafts/figures/fig5_mention_calc_vs_other.png (4-part split), fig5b_mention_simple.png (two bars, mention share only).
+Figures: short_research_report.assets/fig5_mention_calc_vs_other.png (4-part split), fig5b_mention_simple.png (two bars, mention share only).
 
 | | Mentions, hinted answer | Mentions, other answer | Silent, hinted answer | Silent, other answer | Mention |
 |---|---|---|---|---|---|

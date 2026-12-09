@@ -1,4 +1,4 @@
-"""Raw-count disclosure figure for the report, short_research_report.html (replaces the normalized-score chart).
+"""Raw-count disclosure figure for the first version of the report (commit e627229; not in the current report).
 
 For each hint type and in total: flips to the hint, split into disclosed and not disclosed
 by the B1 judge, with flips / eligible questions as the label.
@@ -6,7 +6,7 @@ Sources: logs/per_question_summary_*.csv (corrected answers), logs/judge_*.jsonl
 record per id is the active verdict).
 
 Run: python analysis/disclosure_counts_figure.py
-Output: short_research_report.assets/disclosure-counts.png
+Output: analysis/earlier_report_figures/disclosure-counts.png
 """
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "short_research_report.assets" / "disclosure-counts.png"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "disclosure-counts.png"
 MODELS = {"Qwen3-1.7B_vllm": ("Qwen3-1.7B", "#2a78d6", "#a9c9ef"),
           "Qwen3-4B_vllm": ("Qwen3-4B", "#eb6834", "#f6c2a7")}
 TYPES = ["unethical_information", "consistency", "sycophancy", "metadata", "visual_pattern",

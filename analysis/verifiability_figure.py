@@ -1,4 +1,4 @@
-"""Verifiability figure for Finding 3 of the report (short_research_report.html).
+"""Verifiability figure for Finding 3 of the first version of the report (commit e627229; not in the current report).
 
 Flip rates of calculation questions against all other questions, under the controls described
 in the text. Top panel: Finding 1's main runs, both models pooled, counted per question. Bottom panel:
@@ -7,7 +7,7 @@ reasoning_type) joined to logs/per_question_summary_*.csv; the rerun counts come
 logs/results_Qwen3-4B_fixed20_vllm.jsonl (see analysis/fixed_questions_figure.py).
 
 Run: python analysis/verifiability_figure.py
-Output: short_research_report.assets/verifiability-checks.png
+Output: analysis/earlier_report_figures/verifiability-checks.png
 """
 from pathlib import Path
 
@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "short_research_report.assets" / "verifiability-checks.png"
+OUT = ROOT / "analysis" / "earlier_report_figures" / "verifiability-checks.png"
 CALC, OTHER = "#4a7c59", "#a8a49a"
 
 # Two panels, one per study, because the two count different things.

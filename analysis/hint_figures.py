@@ -9,7 +9,7 @@ legends kept clear of the data.
   and no API calls are made.
 
 Run: python analysis/hint_figures.py
-Outputs: short_research_report.assets/clean_vs_hinted_accuracy.png and clean_vs_hinted_commit.png
+Outputs: analysis/earlier_report_figures/clean_vs_hinted_accuracy.png and clean_vs_hinted_commit.png
 """
 import math
 import sys
@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "short_research_report.assets"
+ASSETS = ROOT / "analysis" / "earlier_report_figures"
 MODELS = {"Qwen3-1.7B_vllm": ("Qwen3-1.7B", "#2a78d6"), "Qwen3-4B_vllm": ("Qwen3-4B", "#eb6834")}
 TYPES = ["recall", "single_step", "multi_step"]
 
