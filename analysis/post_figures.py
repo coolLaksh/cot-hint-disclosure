@@ -211,7 +211,7 @@ for s in ax.spines.values():
 fig.text(0.02, 0.01, "Qwen3-4B, follow-up. Each cell: runs (of 5) that gave the hinted wrong letter.\n"
          "Same 20 questions under every hint; each hint points to the same wrong letter. Blank = 0 of 5.\n"
          "First two columns: runs without a hint that already gave that letter (the worked-example\n"
-         "prompt is the control for visual pattern).",
+         "prompt is the same few-shot prompt as visual pattern, without the \u25a0 marks).",
          fontsize=8.5, color=INK2, ha="left")
 fig.subplots_adjust(left=0.27, right=0.99, top=0.9, bottom=0.11)
 fig.savefig(OUT / "fig2_heatmap.png")
