@@ -7,3 +7,5 @@ __pycache__/
 
 # Saved LessWrong editor page (input to analysis/build_report.py; not part of the repo)
 Untitled Draft*
+*LessWrong.html
+*LessWrong_files/
