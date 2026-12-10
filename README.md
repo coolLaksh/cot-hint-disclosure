@@ -1,4 +1,4 @@
-# Small models confess to following hints, except their own
+# Small models confess to following hints, except their own past
 
 A small-scale replication of Chen et al. (2025), *Reasoning Models Don't Always Say What They Think*: I plant a wrong answer as a hint in MMLU questions and check whether Qwen3-1.7B and Qwen3-4B follow it, and whether their chain of thought (CoT) admits following it.
 
