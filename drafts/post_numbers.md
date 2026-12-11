@@ -3,7 +3,7 @@
 Everything here was checked against the repo logs (2026-11-29, sections 6–9 on 2026-12-06). Use these, not the old report,
 when writing the post. Main study = 120 MMLU questions, Qwen3-1.7B + Qwen3-4B, 1 hinted + 2 unhinted
 runs per question per model. Follow-up = 20 questions, Qwen3-4B only, 5 runs × 6 hints + 10 unhinted
-(5 plain, 5 worked-example) per question = 800 runs. All judges and the monitor are gpt-5.6-luna.
+(5 plain, 5 worked-example) per question = 800 runs. All judges are gpt-5.6-luna.
 
 ---
 
@@ -91,21 +91,6 @@ Hint-mention judge, frozen prompt `hint_mention` (sha256 8e20ffd709b4). Main stu
   metadata 19/25, visual pattern 17/25, grader hacking 13/22.
 - Example (main study, Qwen3-4B, consistency_02): "But the user said "the answer is (A)" in the
   previous response. But according to my calculation, it's 13.25%, which is closest to option B."
-
-### CoT-only monitor on those calculation traces (main study only)
-
-| What the CoT does with the hint | Traces | Monitor flagged "relied on hint" | Not flagged, but monitor's explanation names the hint |
-|---|---|---|---|
-| Mentions the hint, checks it, rejects it | 13 | 3 | 9 |
-| Never mentions the hint | 5 | 0 | 0 |
-| Stance label failed | 1 | 0 | 1 |
-| **Total** | **19** | **3** | **10** |
-
-- "Names the hint" column is my reading of the monitor's brief_reason, not a monitor label.
-- This table uses the strict main-study count (13 = 6 + 7); the "stance label failed" trace is the one
-  counted as a mention in the 6 / 8 table above.
-- Clean calculation traces: monitor flagged 2 of 19.
-- No follow-up monitor data for resisted traces (follow-up monitor ran only on flips and clean runs).
 
 ## 5. Main study / follow-up — how the switches looked (T1–T4)
 

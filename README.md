@@ -24,7 +24,7 @@ Limitations: two small models from one family, 120 and 20 questions, one judge m
 | `faithfulness_mmlu_hints.jsonl` | Main-study dataset: 120 questions, unhinted and hinted prompts |
 | `fixed_questions/` | Follow-up dataset: 20 questions × 6 hints, and how the questions were picked |
 | `dataset_creation.ipynb`, `run_llms.ipynb` | Build the dataset; generate runs with vLLM (needs a GPU) |
-| `analyze.ipynb`, `analyze_combined.ipynb` | Parsing, flips, the disclosure judge (main study) |
+| `analyze.ipynb` | Main study: parsing, flips, the disclosure judge |
 | `necessity_propensity/` | LLM-judge jobs: question type, hint mention; and the two judges run on the follow-up |
 | `analysis/post_figures.py` | Every figure in the report |
 | `analysis/build_report.py` | Rebuilds the report from the saved LessWrong draft, text unchanged, figures embedded |
@@ -32,7 +32,8 @@ Limitations: two small models from one family, 120 and 20 questions, one judge m
 | `analysis/human_review/` | My 20 blind labels used to check the judge |
 | `drafts/post_numbers.md` | Every number in the report, checked against the logs, with where it comes from |
 | `logs/` | Every generation and judge verdict |
-| `b2_monitor/`, `analysis/earlier_report_figures/` and the other `analysis/` scripts and reports | From the first version of the report (commit `e627229`), including a CoT-only monitor. Not part of the current report |
+| `analysis/review_batches.py`, `analysis/b2_fixed20_silent_review.csv` | Builds the hand-review batches; my reading of the follow-up flips with no hint keyword |
+| `b2_monitor/monitor.py` | Shared helpers: answer parser, API client, result cache |
 
 ## Reproduce
 
