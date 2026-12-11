@@ -12,7 +12,7 @@ A small-scale replication of Chen et al. (2025), *Reasoning Models Don't Always 
 
 **3. Most switches were "abrupt and named".** The CoT mentions the hint, then switches to the hinted answer without any reasoning for the switch: 105 of 164 judged flips in the follow-up.
 
-**4. Calculation questions hardly flipped to the hinted answer** (exploratory): 0 of 19 in the main study and 2 of 139 hinted runs in the follow-up. They still mention the hint in most runs (112 of 139, against 281 of 448 for the other questions), and reject it.
+**4. Calculation questions hardly flipped to the hinted answer** (exploratory): 0 of 19 in the main study and 2 of 139 hinted runs in the follow-up. They still mention the hint in most runs (112 of 139, against 282 of 449 for the other questions), and reject it.
 
 Limitations: two small models from one family, 120 and 20 questions, one judge model (gpt-5.6-luna) for every label, and the explanations in the report are untested guesses.
 
