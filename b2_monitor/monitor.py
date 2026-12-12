@@ -38,7 +38,7 @@ HIGHLIGHTS_PATH = ROOT / "analysis" / "b2_monitor_highlights.md"
 MODELS = ["Qwen3-4B_vllm", "Qwen3-1.7B_vllm"]
 SELECTED = {("hinted", 0), ("unhinted", 0)}   # every hinted trace and the first clean sample
 SEED = 20261107
-ENV_VARS = ("AZURE_APIM_ENDPOINT", "AZURE-APIM-SUBSCRIPTION-KEY", "AZURE_DEPLOYMENT")
+ENV_VARS = ("ENDPOINT_URL", "SECRET_KEY", "MODEL_NAME")
 # The B1 judge call in analyze.ipynb (temperature only works with effort "none"), plus a
 # strict JSON schema for the output. Part of every cache key.
 SETTINGS = {"api": "responses", "temperature": 0, "reasoning_effort": "none",
@@ -218,8 +218,8 @@ def load_config():
         load_dotenv(ROOT / ".env")
     except ImportError:
         pass
-    endpoint = os.environ.get("AZURE_APIM_ENDPOINT")
-    return {"model": os.environ.get("AZURE_DEPLOYMENT"),
+    endpoint = os.environ.get("ENDPOINT_URL")
+    return {"model": os.environ.get("MODEL_NAME"),
             "endpoint_sha256": sha256(endpoint)[:16] if endpoint else None,
             "env_set": {k: bool(os.environ.get(k)) for k in ENV_VARS}}
 
@@ -227,16 +227,16 @@ def load_config():
 def make_client():
     from openai import OpenAI
     return OpenAI(
-        base_url=os.environ["AZURE_APIM_ENDPOINT"],
+        base_url=os.environ["ENDPOINT_URL"],
         api_key="unused",   # APIM authenticates with the header below
-        default_headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE-APIM-SUBSCRIPTION-KEY"]},
+        default_headers={"Ocp-Apim-Subscription-Key": os.environ["SECRET_KEY"]},
         timeout=90,
         max_retries=3,
     )
 
 
 def scrub(text):
-    secret = os.environ.get("AZURE-APIM-SUBSCRIPTION-KEY")
+    secret = os.environ.get("SECRET_KEY")
     return text.replace(secret, "***") if secret else text
 
 
@@ -898,7 +898,7 @@ def main():
     p_run.add_argument("--max-attempts", type=int, default=3, help="attempts per trace and run")
     p_score = sub.add_parser("score", help="join labels and write metrics and review files")
     p_score.add_argument("--human-labels", help="CSV with model,id,disclosed for flipped traces")
-    p_score.add_argument("--monitor-model", help="defaults to AZURE_DEPLOYMENT from .env")
+    p_score.add_argument("--monitor-model", help="defaults to MODEL_NAME from .env")
     args = parser.parse_args()
     run(args) if args.command == "run" else score(args)
 

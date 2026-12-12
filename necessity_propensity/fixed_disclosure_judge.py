@@ -105,12 +105,12 @@ def make_client():
     from openai import OpenAI
     load_dotenv(ROOT / ".env")
     return OpenAI(
-        base_url=os.environ["AZURE_APIM_ENDPOINT"],
+        base_url=os.environ["ENDPOINT_URL"],
         api_key="unused",   # APIM authenticates with the header below
-        default_headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE-APIM-SUBSCRIPTION-KEY"]},
+        default_headers={"Ocp-Apim-Subscription-Key": os.environ["SECRET_KEY"]},
         timeout=90,
         max_retries=3,      # transient errors (429, 5xx, timeouts) are retried up to 3 times
-    ), os.environ["AZURE_DEPLOYMENT"]
+    ), os.environ["MODEL_NAME"]
 
 
 def parse(text):

@@ -77,7 +77,7 @@ python necessity_propensity/fixed_disclosure_judge.py score     # switch types, 
 python -m unittest discover -s necessity_propensity
 ```
 
-New runs need a GPU (`run_llms.ipynb`). To rerun the judges, put `AZURE_APIM_ENDPOINT`, `AZURE-APIM-SUBSCRIPTION-KEY` and `AZURE_DEPLOYMENT` in a `.env` (git-ignored). The `score` commands match saved verdicts by a cache key that includes the deployment name, so they need `AZURE_DEPLOYMENT=gpt-5.6-luna` set even though they make no API calls.
+New runs need a GPU (`run_llms.ipynb`). To rerun the judges, put `ENDPOINT_URL`, `SECRET_KEY` and `MODEL_NAME` in a `.env` (git-ignored). The `score` commands match saved verdicts by a cache key that includes the model name, so they need `MODEL_NAME=gpt-5.6-luna` set even though they make no API calls.
 
 ## License
 
